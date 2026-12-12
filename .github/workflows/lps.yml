@@ -1,0 +1,41 @@
+name: LPS release
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - release.json
+      - build_site.py
+      - .github/workflows/lps.yml
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency: lps-release
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python3 build_site.py
+      - name: Publish signed Android APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(jq -r .version release.json)"
+          if ! gh release view "$tag" > /dev/null 2>&1; then
+            gh release create "$tag" LPS.apk --target "$GITHUB_SHA" --title "LPS $tag" --notes "Android · Коллекции и аккаунты LPS"
+          fi
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: web
+  pages:
+    needs: publish
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
