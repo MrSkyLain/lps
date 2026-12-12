@@ -23,6 +23,8 @@ if hashlib.sha256(apk.read_bytes()).hexdigest() != release['sha256']:
     raise ValueError('APK checksum mismatch')
 
 web = Path('web')
+web.mkdir(exist_ok=True)
+(web / 'release.json').write_text(json.dumps(dict(version=release['version'],code=release['code'])))
 (web / 'photos').mkdir(parents=True, exist_ok=True)
 with ZipFile(apk) as archive:
     for name in archive.namelist():
@@ -49,3 +51,4 @@ html = html.replace('async function automaticCheckpoint(force=false){',
     'display':'standalone', 'theme_color':'#7955ac', 'background_color':'#faf7fc',
     'icons':[{'src':'./icon.png','type':'image/png','sizes':'any'}]
 }))
+
