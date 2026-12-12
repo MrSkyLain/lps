@@ -1,7 +1,7 @@
 {
-  "version": "2.1.0",
-  "code": 18,
-  "sha256": "5c37e0cb2780572a0c98303b8433e48f49cf7a61730615930dc99c9a8f933e5e",
+  "version": "2.2.0",
+  "code": 19,
+  "sha256": "0f8427a00c524de861043fd66b8b2d675c0044a3b2ed8df3373847926301b6e8",
   "base_version": "2.0.0",
   "base_sha256": "6680676e3b6e0c65925b881a7d470f96fd1ea8ffba9a67b770fd567b7cefca7b"
 }
