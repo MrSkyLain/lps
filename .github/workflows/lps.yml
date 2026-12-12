@@ -25,7 +25,7 @@ jobs:
         run: |
           tag="v$(jq -r .version release.json)"
           if ! gh release view "$tag" > /dev/null 2>&1; then
-            gh release create "$tag" LPS.apk --target "$GITHUB_SHA" --title "LPS $tag" --notes "LPS Коллекция для Android. Полная замена общего каталога с сохранением личных коллекций. Устанавливайте поверх версии 2.1.0. При переходе с 2.0.x сохраните резервную копию и импортируйте её в новое приложение."
+            gh release create "$tag" LPS.apk --target "$GITHUB_SHA" --title "LPS $tag" --notes "LPS Коллекция для Android. Исправлено отображение добавленных фигурок и счётчиков при возврате из каталога. Устанавливайте поверх 2.1.0 или 2.2.0. При переходе с 2.0.x сохраните резервную копию и импортируйте её в новое приложение."
           fi
       - uses: actions/upload-pages-artifact@v4
         with:
