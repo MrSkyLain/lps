@@ -1,4 +1,6 @@
 {
-  "version": "2.0.0",
-  "sha256": "6680676e3b6e0c65925b881a7d470f96fd1ea8ffba9a67b770fd567b7cefca7b"
+  "version": "2.0.1",
+  "sha256": "5076681d5589373c06ae402314a8d3944817372da54264b284046a3b6e26afae",
+  "base_version": "2.0.0",
+  "base_sha256": "6680676e3b6e0c65925b881a7d470f96fd1ea8ffba9a67b770fd567b7cefca7b"
 }

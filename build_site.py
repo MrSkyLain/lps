@@ -8,9 +8,17 @@ import subprocess
 
 release = json.loads(Path('release.json').read_text())
 origin = 'https://lps-checklist-gnz.majesticlapwing32.chatgpt.site'
+if 'base_version' in release:
+    origin = 'https://github.com/MrSkyLain/lps/releases/download/v' + release['base_version']
 apk = Path('LPS.apk')
 subprocess.run(['curl', '-fsSL', '--retry', '3', '--max-time', '360',
                 origin + '/LPS.apk', '-o', str(apk)], check=True)
+if 'base_version' in release:
+    from patch_apk import apply_delta
+    previous = apk.read_bytes()
+    if hashlib.sha256(previous).hexdigest() != release['base_sha256']:
+        raise ValueError('Base APK checksum mismatch')
+    apk.write_bytes(apply_delta(previous, release['version'] + '.delta.xz'))
 if hashlib.sha256(apk.read_bytes()).hexdigest() != release['sha256']:
     raise ValueError('APK checksum mismatch')
 
